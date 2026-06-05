@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Your Cart - Shopeasyy</title>
+</head>
+<body>
+    <nav>
+        <div><a href="/" style="font-size: 18px; font-weight: bold;">Shopeasyy</a></div>
+        <div><a href="/cart">Cart (<%= cartCount %>)</a></div>
+    </nav>
+
+    <div class="container">
+        <h1 style="border-bottom: 1px solid #ddd; padding-bottom: 10px;">My Cart (<%= cart.length %>)</h1>
+        
+        <% if (cart.length === 0) { %>
+            <div style="background: white; padding: 40px; text-align: center; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <img src="https://img.icons8.com/images/100/000000/shopping-cart.png" style="opacity: 0.3; margin-bottom: 15px;" alt="Empty Cart">
+                <h3 style="margin: 0; color: #878787;">Your cart is empty!</h3>
+                <p style="color: #bcbcbc; font-size: 14px;">Add items to it now to shop.</p>
+                <a href="/" class="btn btn-alt" style="margin-top: 15px;">Shop Now</a>
+            </div>
+        <% } else { %>
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 2; background: white; padding: 20px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <% cart.forEach(item => { %>
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f0f0f0; padding: 15px 0;">
+                            <div>
+                                <h4 style="margin: 0 0 5px 0; font-size: 16px; font-weight: 500;"><%= item.name %></h4>
+                                <p style="margin: 0; color: #878787; font-size: 14px;">Qty: <%= item.qty %></p>
+                            </div>
+                            <div style="font-size: 16px; font-weight: 600; color: #212121;">
+                                $<%= (item.price * item.qty).toFixed(2) %>
+                            </div>
+                        </div>
+                    <% }) %>
+                    
+                    <div style="text-align: right; margin-top: 20px;">
+                        <% if (user) { %>
+                            <form action="/checkout" method="POST">
+                                <button class="btn" style="background: #fb641b; padding: 14px 30px;" type="submit">Place Order</button>
+                            </form>
+                        <% } else { %>
+                            <p style="color: #ff9f00; font-weight: 500;">
+                                <a href="/login" class="btn btn-alt">Log In to Checkout</a>
+                            </p>
+                        <% } %>
+                    </div>
+                </div>
+
+                <div style="flex: 1; background: white; padding: 20px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); height: max-content;">
+                    <h3 style="color: #878787; font-size: 16px; text-transform: uppercase; margin-top: 0; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px;">Price Details</h3>
+                    <div style="display: flex; justify-content: space-between; margin: 15px 0; font-size: 15px;">
+                        <span>Price (<%= cartCount %> items)</span>
+                        <span>$<%= total.toFixed(2) %></span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin: 15px 0; font-size: 15px; color: #388e3c;">
+                        <span>Delivery Charges</span>
+                        <span>FREE</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 18px; border-top: 1px dashed #d7d7d7; padding-top: 15px; margin-top: 15px;">
+                        <span>Total Amount</span>
+                        <span>$<%= total.toFixed(2) %></span>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>My Orders - Shopeasyy</title>
+</head>
+<body>
+    <nav>
+        <div><a href="/" style="font-size: 26px; font-weight: 800;">Shopeasyy</a></div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="/orders" style="color: white; font-weight: bold; border-bottom: 2px solid white; padding-bottom: 4px;">My Orders</a>
+            <a href="/cart" style="background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 2px; font-weight: bold;">Cart (<%= cartCount %>)</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        <h1 style="border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 20px;">My Orders Tracking Panel</h1>
+        
+        <% if (orders.length === 0) { %>
+            <div style="background: white; padding: 40px; text-align: center; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 10px 0; color: #878787;">No Orders Placed Yet!</h3>
+                <p style="color: #bcbcbc; font-size: 14px; margin-bottom: 15px;">Looks like you haven't bought anything yet.</p>
+                <a href="/" class="btn" style="background: #2874f0; display: inline-block; width: auto; padding: 10px 25px;">Shop Now</a>
+            </div>
+        <% } else { %>
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <% orders.forEach(order => { %>
+                    <div style="background: white; padding: 20px; border-radius: 4px; border: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                        <div>
+                            <h3 style="margin: 0 0 8px 0; font-size: 16px; color: #212121; font-weight: 600;"><%= order.productName %></h3>
+                            <p style="margin: 0 0 4px 0; font-size: 13px; color: #878787;">
+                                Ordered on: <strong><%= new Date(order.purchaseDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></strong>
+                            </p>
+                            <span style="font-size: 12px; display: inline-block; padding: 3px 8px; background: #f1f3f6; color: #333; border-radius: 2px; text-transform: uppercase; font-weight: bold;">
+                                Mode: <%= order.paymentMethod %>
+                            </span>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 18px; font-weight: bold; color: #212121; margin-bottom: 5px;">
+                                Total: $<%= order.price.toFixed(2) %>
+                            </div>
+                            <span style="color: #388e3c; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 4px; justify-content: flex-end;">
+                                <span style="display:inline-block; width:8px; height:8px; background:#388e3c; border-radius:50%;"></span> Delivery Confirmed / Processing
+                            </span>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

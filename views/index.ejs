@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Shopeasyy - Your One-Stop Shop</title>
+</head>
+<body>
+    <nav>
+        <div>
+            <a href="/" style="font-size: 26px; font-weight: 800; letter-spacing: -0.5px;">Shopeasyy</a>
+        </div>
+
+        <div style="flex: 1; max-width: 500px; margin: 0 30px;">
+            <form action="/" method="GET" style="display: flex; width: 100%;">
+                <input type="text" name="search" placeholder="Search for products, brands and more..." 
+                       value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+                       style="width: 100%; padding: 10px 15px; border: none; border-radius: 2px 0 0 2px; font-size: 14px; outline: none;">
+                <button type="submit" style="background: #fff; border: none; padding: 0 15px; border-radius: 0 2px 2px 0; border-left: 1px solid #ddd; cursor: pointer; color: #2874f0; font-weight: bold;">
+                    🔍
+                </button>
+            </form>
+        </div>
+
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <% if (user) { %>
+                <span style="color: white;">Welcome, <strong><%= user.username %></strong>!</span>
+                <a href="/logout" style="color: white; text-decoration: none;">Logout</a>
+            <% } else { %>
+                <a href="/login" style="color: white; text-decoration: none;">Login</a>
+                <a href="/register" style="color: white; text-decoration: none;">Register</a>
+            <% } %>
+            
+            <a href="/orders" style="color: white; font-weight: 500; text-decoration: none;">My Orders</a>
+
+            <a href="/cart" style="background: rgba(255,255,255,0.2); color: white; padding: 8px 15px; border-radius: 2px; font-weight: bold; text-decoration: none;">
+                Cart (<%= cartCount %>)
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <% if (typeof searchQuery !== 'undefined' && searchQuery !== '') { %>
+            <h1>Search Results for "<%= searchQuery %>"</h1>
+        <% } else { %>
+            <h1>Featured Products</h1>
+        <% } %>
+
+        <div class="product-grid">
+            <% if (products.length === 0) { %>
+                <div style="width: 100%; text-align: center; padding: 50px 0; background: white; border-radius: 4px; grid-column: 1 / -1;">
+                    <h3 style="color: #878787; font-weight: 500;">No products match your search.</h3>
+                    <a href="/" style="color: #2874f0; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 10px;">Clear Search Filters</a>
+                </div>
+            <% } else { %>
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <img src="<%= product.image %>" alt="<%= product.name %>">
+                        <div style="padding: 15px; text-align: center;">
+                            <h3 style="margin: 0 0 10px 0; font-size: 16px;"><%= product.name %></h3>
+                            <p style="font-weight: bold; color: #388e3c; margin: 0 0 15px 0;">$<%= product.price.toFixed(2) %></p>
+                            <a href="/product/<%= product.id %>" class="btn btn-alt" style="display: block; width: 85%; margin: 0 auto; text-align: center; text-decoration: none;">View Details</a>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

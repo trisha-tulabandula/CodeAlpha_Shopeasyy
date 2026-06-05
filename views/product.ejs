@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title><%= product.name %> - Shopeasyy</title>
+</head>
+<body>
+    <nav>
+        <div><a href="/" style="font-size: 26px; font-weight: 800;">Shopeasyy</a></div>
+        <div><a href="/cart" style="background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 2px;">Cart (<%= cartCount %>)</a></div>
+    </nav>
+
+    <div class="container">
+        <div class="detail-container">
+            <div class="detail-img-box">
+                <img src="<%= product.image %>" alt="<%= product.name %>">
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <form action="/cart/add/<%= product.id %>" method="POST" style="flex: 1;">
+                        <button class="btn" style="width: 100%; font-size: 15px; background: #ff9f00; padding: 14px 0;" type="submit">
+                            🛒 Add to Cart
+                        </button>
+                    </form>
+                    
+                    <a href="/checkout?prodName=<%= encodeURIComponent(product.name) %>&prodPrice=<%= product.price %>" 
+                       class="btn" style="flex: 1; font-size: 15px; background: #fb641b; padding: 14px 0; text-align: center;">
+                        ⚡ Buy Now
+                    </a>
+                </div>
+            </div>
+
+            <div class="detail-info-box">
+                <h2><%= product.name %></h2>
+                <div class="detail-price">$<%= product.price.toFixed(2) %></div>
+                
+                <h4 style="margin-bottom: 5px; color: #878787;">Product Description</h4>
+                <p class="detail-desc"><%= product.description %></p>
+                
+                <a href="/" class="btn btn-alt" style="background: #535766;">Back to Products</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

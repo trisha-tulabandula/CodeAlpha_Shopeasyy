@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Secure Checkout - Shopeasyy</title>
+</head>
+<body>
+    <nav>
+        <div><a href="/" style="font-size: 26px; font-weight: 800;">Shopeasyy</a></div>
+        <div><a href="/cart" style="background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 2px;">Cart (<%= cartCount %>)</a></div>
+    </nav>
+
+    <div class="container" style="max-width: 700px;">
+        <h1 style="border-bottom: 1px solid #ddd; padding-bottom: 10px;">Select Payment Method</h1>
+        
+        <div style="background: white; padding: 30px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            
+            <div style="background: #f1f3f6; padding: 15px; border-radius: 4px; margin-bottom: 25px;">
+                <h4 style="margin: 0 0 5px 0; color: #666;">Order Summary:</h4>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; color: #212121;">
+                    <span>Total Payable Amount:</span>
+                    <span>$<%= total.toFixed(2) %></span>
+                </div>
+            </div>
+
+            <form action="/place-order" method="POST">
+                <% if (typeof singleProduct !== 'undefined' && singleProduct !== null) { %>
+                    <input type="hidden" name="singleProdName" value="<%= singleProduct.name %>">
+                    <input type="hidden" name="singleProdPrice" value="<%= singleProduct.price %>">
+                <% } %>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px;">
+                    
+                    <label style="display: flex; align-items: center; gap: 15px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;">
+                        <input type="radio" name="paymentMethod" value="upi" checked style="transform: scale(1.2);">
+                        <div>
+                            <strong style="display: block; font-size: 16px;">BHIM UPI</strong>
+                            <span style="font-size: 13px; color: #878787;">Pay instantly using Google Pay, PhonePe, or Paytm</span>
+                        </div>
+                    </label>
+
+                    <label style="display: flex; align-items: center; gap: 15px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;">
+                        <input type="radio" name="paymentMethod" value="card" style="transform: scale(1.2);">
+                        <div>
+                            <strong style="display: block; font-size: 16px;">Credit / Debit / ATM Card</strong>
+                            <span style="font-size: 13px; color: #878787;">Visa, Mastercard, RuPay supported</span>
+                        </div>
+                    </label>
+
+                    <label style="display: flex; align-items: center; gap: 15px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;">
+                        <input type="radio" name="paymentMethod" value="cod" style="transform: scale(1.2);">
+                        <div>
+                            <strong style="display: block; font-size: 16px;">Cash on Delivery (COD)</strong>
+                            <span style="font-size: 13px; color: #878787;">Pay with cash right at your doorstep when package arrives</span>
+                        </div>
+                    </label>
+
+                </div>
+
+                <button class="btn" type="submit" style="background: #fb641b; width: 100%; font-size: 16px; padding: 15px 0;">
+                    Confirm & Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
